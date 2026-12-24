@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Christmas Room Just For You</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-page-1">
+
+  <!-- Background Audio & Voiceover -->
+  <audio id="bg-music" src="audio/jingle-bells.mp3" loop></audio>
+  <audio id="santa-sfx" src="audio/santa-chime.mp3"></audio>
+  <audio id="voiceover-audio"></audio>
+
+  <!-- Music Toggle Button -->
+  <button id="music-toggle" class="music-btn" title="Toggle Jingle Bells">Music: Off</button>
+
+  <!-- Subtle Snowfall Layer -->
+  <div class="snow-container" aria-hidden="true"></div>
+
+  <!-- ==================== DYNAMIC PAGE BACKDROPS ==================== -->
+  <!-- Page 2 Backdrop: Snowy Night + Flying Santa Sleigh -->
+  <!-- Page 2 Backdrop: Looping Video -->
+<div id="scene-page-2" class="page-backdrop hidden" aria-hidden="true">
+  <video class="bg-video" src="videos/bg-page2.mp4" autoplay loop muted playsinline></video>
+  <div class="video-tint"></div>
+</div>
+
+<!-- Page 3 Backdrop: Tint Overlay over Your Page 3 Image -->
+<div id="scene-page-3" class="page-backdrop hidden" aria-hidden="true">
+  <div class="video-tint"></div>
+</div>
+
+  <main class="stage">
+
+    <!-- ==================== PAGE 1: THE ELVES' GATE ==================== -->
+    <section id="view-login" class="view active">
+      <div class="card login-card">
+        <div class="elf-badge">Heyyyyyooo!! Welcome to the North Pole!</div>
+        <h1>Halt, Halt! Who Goes In There?</h1>
+        <p class="subtitle">
+          We, elves are guarding the cozy room inside. Tell us your name to check if you’re on the list!
+        </p>
+
+        <form id="login-form" autocomplete="off">
+          <input
+            type="text"
+            id="guest-name-input"
+            placeholder="Enter your first name or nickname..."
+            required
+          />
+          <button type="submit" class="btn-gold">Let's Check the List Now, Shall We?</button>
+        </form>
+
+        <p id="login-error" class="error-msg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: TREASURE BOX & LETTER ==================== -->
+    <section id="view-letter" class="view hidden">
+
+      <!-- Stage 2A: Key + Treasure Box -->
+      <div id="treasure-stage" class="center-stack">
+        <div class="treasure-scene">
+          <div id="brass-key" class="brass-key">
+            <div class="key-bow"></div>
+            <div class="key-shaft"></div>
+            <div class="key-teeth"></div>
+          </div>
+
+          <div id="treasure-box" class="treasure-box">
+            <div class="chest-lid">
+              <div class="chest-band left"></div>
+              <div class="chest-band right"></div>
+            </div>
+            <div class="chest-base">
+              <div class="chest-band left"></div>
+              <div class="chest-band right"></div>
+              <div class="chest-lock"></div>
+            </div>
+            <div class="chest-glow"></div>
+          </div>
+        </div>
+
+        <div id="santa-announcement" class="santa-box hidden-soft">
+          <h2>HoooooHooooooHoo!</h2>
+          <p class="santa-quote">
+            “Hmmm seems like Santa has a message for you, <span id="guest-display-name" class="gold-text">Friend</span> — looks like you were one of the chosen!”
+          </p>
+
+          <div id="envelope-wrapper" class="envelope-wrapper">
+            <div class="css-envelope">
+              <div class="env-flap"></div>
+              <div class="env-pocket"></div>
+              <div class="wax-seal">🎄</div>
+            </div>
+            <button id="open-envelope-btn" class="btn-crimson">Open Envelope</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 2B: Opened Parchment Letter + Voiceover -->
+      <div id="letter-stage" class="letter-paper hidden">
+        <div class="letter-header">
+          <span class="letter-date">December 25, 2026</span>
+          <div class="voice-controls">
+            <button id="replay-voice-btn" class="btn-small">🔊 Replay Voiceover</button>
+            <span id="voice-status" class="voice-status">Playing voiceover...</span>
+          </div>
+        </div>
+
+        <h2 id="letter-greeting" class="script-heading">Dearest Friend,</h2>
+        <div id="letter-body" class="letter-body"></div>
+        <p class="letter-signoff">With all my love,<br><strong class="script-sign">Biyas</strong></p>
+
+        <div class="letter-footer">
+          <button id="to-tree-btn" class="btn-gold">Continue to the Christmas Tree 🎄 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: GRAND CHRISTMAS TREE & FIREPLACE ==================== -->
+    <section id="view-tree" class="view hidden">
+      <div class="tree-layout">
+
+        <!-- Left: Big Layered Realistic CSS Christmas Tree -->
+        <div class="tree-column">
+          <div class="abeto-counter-badge">
+            🎁 <span id="ornament-count">0</span> Ornaments Hung Till Now &bull; <em></em>
+          </div>
+              <div class="big-css-tree" id="interactive-tree">
+    <div class="tree-star">★</div>
+
+    <!-- 36 Intersecting Feathered Pine Planes (Every 5°) -->
+    <div class="tree-plane p1"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p2"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p3"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p4"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p5"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p6"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p7"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p8"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p9"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p10"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p11"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p12"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p13"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p14"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p15"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p16"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p17"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p18"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p19"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p20"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p21"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p22"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p23"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p24"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p25"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p26"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p27"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p28"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p29"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p30"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p31"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p32"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p33"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p34"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p35"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+    <div class="tree-plane p36"><div class="bough b-top"></div><div class="bough b-upper"></div><div class="bough b-mid"></div><div class="bough b-lower"></div><div class="bough b-base"></div><div class="cyl-trunk"></div></div>
+
+    <!-- Container where sealed ornaments hang -->
+    <div id="ornaments-layer" class="ornaments-layer"></div>
+  </div>
+      </div>
+
+            <!-- User's Text Ornament Hung on Tree -->
+            <div id="guest-ornament" class="custom-ornament hidden" title="Your Message Ornament">
+              <div class="ornament-hook"></div>
+              <div id="ornament-content" class="ornament-tag"></div>
+            </div>
+          </div>
+          <p class="tree-caption">Your written wish will hang on the tree & carried straight to me!</p>
+        </div>
+        <!-- Left: Abeto-Style Interactive Tree with Live Ornament Count -->
+
+        <!-- Right: Text-Only Memory / Wish Form -->
+        <div class="card tree-form-card">
+          <h2>Hang Your Smol Wish...</h2>
+          <p class="subtitle">
+            Before you go, hang a note on the tree — Do you wanna share a fond memory of us or spread a Christmas wish for the world? (plweaaseee, I would love to read them all!)
+          </p>
+
+          <!-- Replace YOUR_FORMSPREE_ID below -->
+          <form id="ornament-form" action="https://formspree.io" method="POST">
+            <input type="hidden" name="guest_name" id="form-guest-name" />
+
+            <label class="field-label">1. Share a fond memory of us</label>
+            <textarea id="memory-input" name="fond_memory" rows="3" placeholder="Remember when we..."></textarea>
+
+            <label class="field-label">2. Or a message for the world</label>
+            <textarea id="world-msg-input" name="message_for_world" rows="3" placeholder="Wishing everyone warmth, laughter, and peace..."></textarea>
+
+            <button type="submit" id="hang-btn" class="btn-gold">Now, hang it on the tree & send to me!</button>
+          </form>
+
+          <p id="tree-status" class="status-msg" aria-live="polite"></p>
+        </div>
+
+      </div>
+        <!-- Cozy Patrolling Christmas Cat (Page 3 Only) -->
+        <div id="christmas-cat" class="christmas-cat" title="Pet the Christmas Cat!">
+          <span id="cat-bubble" class="cat-bubble hidden">Purrrr~ Merry Christmas! 🐾</span>
+          <div class="cat-body">
+          <span class="cat-hat">🎀</span>
+          <span class="cat-emoji">😸</span>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==================== PERSISTENT BOTTOM CHRISTMAS DECOR ==================== -->
+  <footer class="bottom-decor" aria-hidden="true">
+    <div class="fairy-lights">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="holly-garland">
+      <div class="gift-box g-red"></div>
+      <div class="candy-cane"></div>
+      <div class="holly-cluster">🍒</div>
+      <div class="gift-box g-gold"></div>
+      <div class="holly-cluster">🌿</div>
+      <div class="gift-box g-green"></div>
+      <div class="candy-cane"></div>
+    </div>
+    <div class="snow-bank"></div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

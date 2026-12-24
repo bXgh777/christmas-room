@@ -1,0 +1,1563 @@
+:root {
+  --bg-evergreen: #0b2518;
+  --bg-pine: #133825;
+  --crimson: #8f1d24;
+  --crimson-bright: #b8252e;
+  --gold: #d4af37;
+  --gold-light: #f5df8e;
+  --parchment: #fdf6e3;
+  --ink: #2c1e16;
+  --snow: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--snow);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  overflow-x: hidden;
+  padding-bottom: 110px;
+  position: relative;
+  transition: background 1.2s ease;
+}
+
+/* ==================== PAGE-SPECIFIC BACKGROUNDS ==================== */
+body.bg-page-1 {
+  background: radial-gradient(circle at top, var(--bg-pine), var(--bg-evergreen) 75%);
+}
+
+body.bg-page-2 {
+  background: linear-gradient(180deg, #071326 0%, #102a4c 55%, #1e4268 100%);
+}
+
+body.bg-page-3 {
+  background: url('images/bg-page3.jpg') center/cover no-repeat fixed;
+}
+
+/* Dynamic Scene Layers */
+.page-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  transition: opacity 0.9s ease;
+}
+
+.page-backdrop.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Page 2: Moon, Snowy Hills & Flying Santa Sleigh */
+.moon-glow {
+  position: absolute;
+  top: 45px;
+  right: 12%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbeb 40%, rgba(254, 243, 199, 0.25) 70%, transparent 100%);
+  box-shadow: 0 0 50px rgba(254, 243, 199, 0.6);
+}
+
+.santa-sleigh-track {
+  position: absolute;
+  top: 13%;
+  left: -320px;
+  animation: flySleigh 16s linear infinite;
+}
+
+.sleigh-silhouette {
+  font-size: 2.3rem;
+  letter-spacing: 3px;
+  filter: drop-shadow(0 0 12px rgba(255, 230, 128, 0.85));
+  transform: scaleX(-1); /* Face right while flying left-to-right */
+}
+
+@keyframes flySleigh {
+  0% { transform: translate(0, 15px) rotate(-4deg); }
+  25% { transform: translate(35vw, -18px) rotate(2deg); }
+  50% { transform: translate(70vw, 10px) rotate(-3deg); }
+  75% { transform: translate(105vw, -20px) rotate(3deg); }
+  100% { transform: translate(135vw, 5px) rotate(-2deg); }
+}
+
+.snowy-hills {
+  position: absolute;
+  bottom: 50px;
+  left: -10%;
+  width: 120%;
+  height: 150px;
+  background: radial-gradient(ellipse at 30% 100%, #e2e8f0 0%, #94a3b8 80%);
+  border-radius: 50% 50% 0 0;
+  opacity: 0.35;
+}
+
+/* Page 3: Cozy Fireplace Backdrop */
+.room-warm-glow {
+  position: absolute;
+  bottom: 60px;
+  left: 12%;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(255, 138, 43, 0.28), transparent 70%);
+  animation: fireFlicker 2s infinite alternate;
+}
+
+.cozy-fireplace {
+  position: absolute;
+  bottom: 68px;
+  right: 6%;
+  width: 240px;
+  height: 195px;
+  background: linear-gradient(180deg, #5c2618, #3d170e);
+  border: 3px solid #7c3723;
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+  opacity: 0.9;
+}
+
+@media (max-width: 900px) {
+  .cozy-fireplace {
+    right: 50%;
+    transform: translateX(50%);
+    opacity: 0.32;
+  }
+}
+
+.mantel-shelf {
+  position: absolute;
+  top: -16px;
+  left: -14px;
+  right: -14px;
+  height: 18px;
+  background: #3a160c;
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+}
+
+.stocking {
+  font-size: 1.5rem;
+  margin-top: 8px;
+}
+
+.candle {
+  font-size: 1.3rem;
+  margin-top: -22px;
+}
+
+.hearth-arch {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 120px;
+  background: #140704;
+  border-radius: 70px 70px 0 0;
+  border: 3px solid #2b0f08;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.fire-flames {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  margin-bottom: -6px;
+}
+
+.flame {
+  border-radius: 50% 50% 20% 20%;
+  animation: fireFlicker 0.6s infinite alternate;
+}
+.f1 { width: 22px; height: 42px; background: #f97316; }
+.f2 { width: 28px; height: 56px; background: #facc15; animation-delay: 0.2s; }
+.f3 { width: 20px; height: 38px; background: #ea580c; animation-delay: 0.4s; }
+
+.fire-logs {
+  width: 90px;
+  height: 16px;
+  background: #451a03;
+  border-radius: 8px;
+}
+
+@keyframes fireFlicker {
+  from { transform: scaleY(0.92) scaleX(1.03); opacity: 0.88; }
+  to { transform: scaleY(1.08) scaleX(0.96); opacity: 1; }
+}
+
+/* ==================== TYPOGRAPHY (ARTISTIC & LARGER) ==================== */
+h1, h2 {
+  font-family: 'Cinzel Decorative', Georgia, serif;
+  color: var(--gold-light);
+  letter-spacing: 0.5px;
+}
+
+h1 {
+  font-size: 2.25rem;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 1.9rem;
+}
+
+.script-heading {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.8rem;
+  font-weight: 400;
+  color: var(--crimson);
+}
+
+.script-sign {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.1rem;
+  color: var(--crimson);
+}
+
+/* Music Toggle */
+.music-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  background: rgba(15, 46, 29, 0.85);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  backdrop-filter: blur(4px);
+}
+
+/* Main Stage & View Transitions */
+.stage {
+  position: relative;
+  z-index: 10;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  min-height: calc(100vh - 110px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.view {
+  width: 100%;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.view.hidden {
+  display: none;
+  opacity: 0;
+}
+
+.view.active {
+  display: block;
+  opacity: 1;
+  animation: fadeIn 0.7s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cards & Buttons */
+.card {
+  background: rgba(19, 56, 37, 0.88);
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  padding: 40px 32px;
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  position: relative;
+}
+
+.tree-form-card {
+  background: rgba(42, 16, 10, 0.88);
+  text-align: left;
+  max-width: 100%;
+}
+
+/* Peeking Elves */
+.login-card::before,
+.login-card::after {
+  content: "🎅";
+  position: absolute;
+  top: -28px;
+  font-size: 2.2rem;
+  animation: elfPeek 2.8s ease-in-out infinite;
+}
+.login-card::before { left: 26px; }
+.login-card::after { content: "🎅"; right: 26px; animation-delay: 1.4s; }
+
+@keyframes elfPeek {
+  0%, 100% { transform: translateY(4px) rotate(-6deg); }
+  50% { transform: translateY(-6px) rotate(6deg); }
+}
+
+.elf-badge {
+  display: inline-block;
+  background: var(--crimson);
+  color: var(--gold-light);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  border: 1px solid var(--gold);
+}
+
+.subtitle {
+  margin: 14px 0 24px;
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: #f1f5f9;
+}
+
+input[type="text"], textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--gold);
+  background: rgba(10, 22, 16, 0.85);
+  color: #fff;
+  font-size: 1.1rem;
+  font-family: 'Cormorant Garamond', serif;
+  margin-bottom: 16px;
+}
+
+input[type="text"]:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.5);
+}
+
+.btn-gold, .btn-crimson {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-family: 'Cinzel Decorative', serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: #1b1205;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+}
+
+.btn-crimson {
+  background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
+  margin-top: 16px;
+}
+
+.btn-gold:hover, .btn-crimson:hover {
+  transform: translateY(-2px);
+}
+
+.error-msg {
+  color: #eba9a9da;
+  margin-top: 14px;
+  min-height: 24px;
+  font-size: 1.08rem;
+}
+
+.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+/* ==================== PAGE 2: KEY, TREASURE BOX & LETTER ==================== */
+.center-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.treasure-scene {
+  position: relative;
+  width: 240px;
+  height: 180px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.brass-key {
+  position: absolute;
+  top: 8px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  z-index: 5;
+  transition: transform 1s ease;
+}
+
+.key-bow {
+  width: 24px;
+  height: 24px;
+  border: 5px solid var(--gold-light);
+  border-radius: 50%;
+}
+
+.key-shaft {
+  width: 34px;
+  height: 5px;
+  background: var(--gold-light);
+}
+
+.key-teeth {
+  width: 10px;
+  height: 12px;
+  background: var(--gold-light);
+  margin-top: 7px;
+  margin-left: -10px;
+}
+
+.brass-key.unlocking {
+  transform: translate(75px, 95px) rotate(90deg);
+}
+
+.treasure-box {
+  width: 170px;
+  position: relative;
+}
+
+.chest-lid {
+  height: 44px;
+  background: linear-gradient(180deg, #7c3f1d, #592a10);
+  border: 3px solid var(--gold);
+  border-radius: 26px 26px 4px 4px;
+  position: relative;
+  transform-origin: bottom center;
+  transition: transform 0.8s ease;
+  z-index: 3;
+}
+
+.treasure-box.open .chest-lid {
+  transform: rotateX(55deg) translateY(-14px);
+}
+
+.chest-base {
+  height: 76px;
+  background: linear-gradient(180deg, #683316, #47200b);
+  border: 3px solid var(--gold);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.chest-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  background: var(--gold);
+}
+.chest-band.left { left: 22px; }
+.chest-band.right { right: 22px; }
+
+.chest-lock {
+  width: 24px;
+  height: 28px;
+  background: var(--gold-light);
+  border-radius: 4px;
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 2px solid #78580c;
+}
+
+.chest-glow {
+  position: absolute;
+  top: -12px;
+  left: 15px;
+  right: 15px;
+  height: 75px;
+  background: radial-gradient(circle, rgba(255, 230, 128, 0.95), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: 1;
+}
+
+.treasure-box.open .chest-glow {
+  opacity: 1;
+}
+
+.treasure-box.open::after {
+  content: "✨ ✨ ✨";
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.3rem;
+  letter-spacing: 8px;
+  animation: floatSparkles 2s ease-out forwards;
+  z-index: 6;
+}
+
+@keyframes floatSparkles {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(0.7); }
+  40% { opacity: 1; }
+  100% { opacity: 0.85; transform: translate(-50%, -22px) scale(1.1); }
+}
+
+.santa-box {
+  max-width: 560px;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.hidden-soft {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+.santa-box.revealed {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.santa-quote {
+  font-size: 1.35rem;
+  line-height: 1.6;
+  margin: 12px 0 24px;
+}
+
+.gold-text {
+  color: var(--gold-light);
+  font-weight: 700;
+}
+
+.envelope-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.css-envelope {
+  width: 210px;
+  height: 130px;
+  background: #f4e6c8;
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 103px solid transparent;
+  border-right: 103px solid transparent;
+  border-top: 70px solid #e5cfa3;
+  z-index: 2;
+}
+
+.wax-seal {
+  position: absolute;
+  top: 46px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  background: var(--crimson);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  font-size: 1.1rem;
+}
+
+/* Parchment Letter View */
+.letter-paper {
+  background: var(--parchment);
+  color: var(--ink);
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 42px 38px;
+  border-radius: 14px;
+  border: 1px solid var(--gold);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+}
+
+.letter-paper.hidden {
+  display: none;
+}
+
+.letter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 1px dashed #eee8aee2;
+  padding-bottom: 12px;
+  margin-bottom: 22px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.7rem;
+}
+
+.btn-small {
+  background: var(--crimson);
+  color: #fff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.letter-body {
+  font-size: 1.28rem;
+  line-height: 1.85;
+  white-space: pre-line;
+  margin-bottom: 26px;
+}
+
+.letter-signoff {
+  font-style: italic;
+  font-size: 1.25rem;
+  margin-bottom: 28px;
+}
+
+.letter-footer {
+  text-align: center;
+}
+
+/* ==================== PAGE 3: BIG REALISTIC LAYERED TREE ==================== */
+.tree-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+@media (max-width: 820px) {
+  .tree-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tree-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.big-css-tree {
+  position: relative;
+  width: 340px;
+  height: 450px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tree-star {
+  font-size: 3rem;
+  color: var(--gold-light);
+  z-index: 8;
+  margin-bottom: -18px;
+  animation: starGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes starGlow {
+  from { transform: scale(1) rotate(-4deg); text-shadow: 0 0 14px var(--gold); }
+  to { transform: scale(1.2) rotate(4deg); text-shadow: 0 0 32px #fff5b8, 0 0 46px var(--gold); }
+}
+
+.pine-layer {
+  width: 0;
+  height: 0;
+  border-left: solid transparent;
+  border-right: solid transparent;
+  border-bottom: solid #1b5e3a;
+  position: relative;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.55));
+}
+
+.l1 {
+  border-left-width: 70px;
+  border-right-width: 70px;
+  border-bottom-width: 95px;
+  border-bottom-color: #216e45;
+  z-index: 6;
+}
+
+.l2 {
+  border-left-width: 105px;
+  border-right-width: 105px;
+  border-bottom-width: 120px;
+  margin-top: -40px;
+  border-bottom-color: #195937;
+  z-index: 5;
+}
+
+.l3 {
+  border-left-width: 140px;
+  border-right-width: 140px;
+  border-bottom-width: 145px;
+  margin-top: -50px;
+  border-bottom-color: #13472b;
+  z-index: 4;
+}
+
+.l4 {
+  border-left-width: 170px;
+  border-right-width: 170px;
+  border-bottom-width: 165px;
+  margin-top: -55px;
+  border-bottom-color: #0e3821;
+  z-index: 3;
+}
+
+/* Snow Frosting & Gold Garlands on Pine Layers */
+.l2::after, .l3::after, .l4::after {
+  content: "";
+  position: absolute;
+  top: 58px;
+  left: -80px;
+  width: 160px;
+  height: 18px;
+  border-bottom: 3px dashed rgba(245, 223, 142, 0.8);
+  border-radius: 50%;
+  transform: rotate(-7deg);
+}
+.l3::after { left: -110px; width: 220px; top: 75px; transform: rotate(6deg); }
+.l4::after { left: -135px; width: 270px; top: 88px; transform: rotate(-6deg); }
+
+.tree-trunk {
+  width: 54px;
+  height: 54px;
+  background: linear-gradient(90deg, #3b1e0d, #5c3016, #3b1e0d);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+}
+
+/* Twinkling Bulbs */
+.tree-bulb {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  z-index: 7;
+  animation: twinkle 1.6s infinite alternate;
+}
+.b1 { top: 105px; left: 145px; background: #ee7878; box-shadow: 0 0 10px #ff4d4d; }
+.b2 { top: 155px; right: 115px; background: #ffd700; box-shadow: 0 0 10px #ffd700; animation-delay: 0.3s; }
+.b3 { top: 205px; left: 105px; background: #60a5fa; box-shadow: 0 0 10px #60a5fa; animation-delay: 0.6s; }
+.b4 { top: 260px; right: 95px; background: #f472b6; box-shadow: 0 0 10px #f472b6; animation-delay: 0.9s; }
+.b5 { top: 300px; left: 90px; background: #ffd700; box-shadow: 0 0 10px #ffd700; animation-delay: 0.5s; }
+.b6 { top: 340px; right: 80px; background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; animation-delay: 1.1s; }
+.b7 { top: 355px; left: 135px; background: #34d399; box-shadow: 0 0 10px #34d399; animation-delay: 0.7s; }
+
+/* Text-Only Scroll / Medallion Ornament */
+.custom-ornament {
+  position: absolute;
+  top: 195px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: swing 3s ease-in-out infinite;
+}
+
+.custom-ornament.hidden {
+  display: none;
+}
+
+.ornament-hook {
+  width: 12px;
+  height: 14px;
+  border: 2px solid var(--gold-light);
+  border-radius: 50%;
+  margin-bottom: -3px;
+}
+
+.ornament-tag {
+  min-width: 130px;
+  max-width: 185px;
+  background: linear-gradient(135deg, #a6843bff, #6b4c11);
+  border: 2.5px solid var(--gold-light);
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: 0 0 24px rgba(245, 223, 142, 0.75);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  text-align: center;
+  color: #fffbeb;
+}
+
+@keyframes swing {
+  0%, 100% { transform: translateX(-50%) rotate(-3.5deg); }
+  50% { transform: translateX(-50%) rotate(3.5deg); }
+}
+
+.tree-caption {
+  margin-top: 14px;
+  font-size: 1.05rem;
+  color: var(--gold-light);
+  text-align: center;
+}
+
+.field-label {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 6px;
+}
+
+.status-msg {
+  margin-top: 14px;
+  color: #86efac;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* ==================== SNOWFLAKES & BOTTOM DECOR ==================== */
+.snow-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  color: #ffffff;
+  user-select: none;
+  opacity: 0.75;
+  animation: snowfall linear infinite, snowsway ease-in-out infinite alternate;
+}
+
+@keyframes snowfall {
+  to { transform: translateY(105vh); }
+}
+
+@keyframes snowsway {
+  from { margin-left: -15px; }
+  to { margin-left: 15px; }
+}
+
+.bottom-decor {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 75px;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.fairy-lights {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 10px;
+}
+
+.fairy-lights span {
+  width: 12px;
+  height: 16px;
+  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+  animation: twinkle 1.4s infinite alternate;
+}
+
+.fairy-lights span:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; }
+.fairy-lights span:nth-child(4n+2) { background: #ffd700; box-shadow: 0 0 10px #ffd700; animation-delay: 0.3s; }
+.fairy-lights span:nth-child(4n+3) { background: #34d399; box-shadow: 0 0 10px #34d399; animation-delay: 0.6s; }
+.fairy-lights span:nth-child(4n+4) { background: #60a5fa; box-shadow: 0 0 10px #60a5fa; animation-delay: 0.9s; }
+
+@keyframes twinkle {
+  from { opacity: 0.45; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+
+.holly-garland {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 36px;
+  padding: 0 24px;
+  margin-top: 4px;
+}
+
+.gift-box {
+  width: 28px;
+  height: 24px;
+  border-radius: 3px;
+  position: relative;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+.gift-box::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--gold-light);
+  transform: translateX(-50%);
+}
+.g-red { background: var(--crimson-bright); }
+.g-gold { background: var(--gold); }
+.g-green { background: #15803d; }
+
+.candy-cane {
+  width: 10px;
+  height: 28px;
+  border-radius: 8px 8px 2px 2px;
+  background: repeating-linear-gradient(45deg, #fff, #fff 4px, #dc2626 4px, #dc2626 8px);
+}
+
+.snow-bank {
+  height: 22px;
+  background: linear-gradient(180deg, #ffffff, #cbd5e1);
+  border-radius: 50% 50% 0 0 / 14px 14px 0 0;
+  margin-top: -4px;
+}
+.bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-tint {
+  position: absolute;
+  inset: 0;
+  background: rgba(146, 163, 181, 0.386);
+}
+/* Frosted Transparent Parchment Letter */
+.letter-paper {
+  background: rgba(253, 246, 227, 0.28); /* Transparent warm tint */
+  backdrop-filter: blur(8px);             /* Soft frosted blur so text stays crisp */
+  -webkit-backdrop-filter: blur(8px);
+  color: #fffbeb;                         /* Warm ivory text for readability */
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 42px 38px;
+  border-radius: 16px;
+  border: 1px solid rgba(236, 227, 194, 0.479);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.script-heading,
+.script-sign {
+  color: var(--gold-light);
+}
+/* ==================== PLAYFAIR DISPLAY LETTER FONT ==================== */
+.letter-paper,
+.letter-paper h2,
+.letter-paper .script-heading,
+.letter-paper .script-sign,
+.letter-paper .letter-body,
+.letter-paper .letter-signoff {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.letter-paper .script-heading {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.letter-paper .letter-body {
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.letter-paper .letter-signoff,
+.letter-paper .script-sign {
+  font-size: 1.05rem;
+}
+/* ==================== PAGE 3: MOVING CHRISTMAS CAT ==================== */
+.christmas-cat {
+  position: fixed;
+  bottom: 62px; /* Sits right on top of the bottom snowbank & holly */
+  left: 3%;
+  z-index: 60;
+  cursor: pointer;
+  user-select: none;
+  animation: catPatrol 22s ease-in-out infinite;
+}
+
+.cat-body {
+  position: relative;
+  display: inline-block;
+  font-size: 2.4rem;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+  animation: catBounce 0.6s ease-in-out infinite alternate, catFace 22s steps(1) infinite;
+}
+
+.cat-hat {
+  position: absolute;
+  top: -12px;
+  left: 2px;
+  font-size: 1.15rem;
+  transform: rotate(-18deg);
+}
+
+.cat-bubble {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--parchment);
+  color: var(--crimson);
+  border: 1.5px solid var(--gold);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.cat-bubble.hidden {
+  display: none;
+}
+
+/* Patrols left corner -> right corner -> pauses -> back */
+@keyframes catPatrol {
+  0%, 10% { left: 3%; }
+  45%, 55% { left: calc(97% - 45px); }
+  90%, 100% { left: 3%; }
+}
+
+/* Flips the cat emoji so it always faces the direction it walks */
+@keyframes catFace {
+  0%, 49.9% { transform: scaleX(-1); } /* Walking right */
+  50%, 100% { transform: scaleX(1); }  /* Walking left */
+}
+
+/* Cute little walking trot */
+@keyframes catBounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+/* ==================== ABETO-STYLE COUNT & SEALED ORNAMENTS ==================== */
+.abeto-counter-badge {
+  background: rgba(143, 29, 36, 0.9);
+  border: 1.5px solid var(--gold-light);
+  color: #fffbeb;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  letter-spacing: 0.3px;
+}
+
+.abeto-counter-badge span {
+  color: var(--gold-light);
+  font-size: 1.1rem;
+}
+
+.big-css-tree {
+  transition: transform 0.5s ease;
+  transform-origin: bottom center;
+}
+
+/* Gentle Abeto-style tree wobble when a new ornament is hung */
+.big-css-tree.tree-wobble {
+  animation: treeSway 1.1s ease-in-out;
+}
+
+@keyframes treeSway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2.2deg); }
+  55% { transform: rotate(1.8deg); }
+  80% { transform: rotate(-0.8deg); }
+}
+
+.ornaments-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.sealed-ornament {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: dropIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+             pendulumSwing 3.2s ease-in-out 0.6s infinite;
+}
+
+.sealed-ornament .hook {
+  width: 8px;
+  height: 10px;
+  border: 2px solid var(--gold-light);
+  border-radius: 50%;
+  margin-bottom: -2px;
+}
+
+.sealed-ornament .bauble {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 12px rgba(245, 223, 142, 0.55);
+}
+
+.bauble-red { background: radial-gradient(circle at 30% 30%, #ef4444, #7f1d1d); }
+.bauble-gold { background: radial-gradient(circle at 30% 30%, #fde047, #a16207); }
+.bauble-blue { background: radial-gradient(circle at 30% 30%, #60a5fa, #1e3a8a); }
+
+@keyframes dropIn {
+  from { opacity: 0; transform: scale(0.2) translateY(-18px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes pendulumSwing {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+/* ==================== 3D SPINNING CHRISTMAS TREE ==================== */
+.tree-column {
+  perspective: 1100px;
+}
+
+.big-css-tree {
+  transform-style: preserve-3d;
+  animation: treeSpin3D 14s linear infinite;
+  cursor: grab;
+  user-select: none;
+}
+
+.big-css-tree:active {
+  cursor: grabbing;
+}
+
+/* Pause auto-spin while the user manually drags it */
+.big-css-tree.is-dragging {
+  animation: none;
+}
+
+/* Give the sealed ornaments slight 3D depth so they orbit around the tree */
+.sealed-ornament {
+  transform: translateZ(18px);
+}
+
+@keyframes treeSpin3D {
+  0%   { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+/* ==================== REALISTIC 3D CIRCULAR CHRISTMAS TREE ==================== */
+.big-css-tree {
+  position: relative;
+  width: 340px;
+  height: 460px;
+  transform-style: preserve-3d;
+  animation: treeSpin3D 14s linear infinite;
+  cursor: grab;
+  user-select: none;
+}
+
+/* Two intersecting planes create a full 3D cone from every angle */
+.tree-plane {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 16px;
+  transform-style: preserve-3d;
+}
+
+.plane-a {
+  transform: rotateY(0deg);
+}
+
+.plane-b {
+  transform: rotateY(90deg);
+}
+
+/* Hide old flat layers if still present */
+.pine-layer, .tree-trunk {
+  display: none;
+}
+
+/* Lush Rounded Pine Boughs */
+.bough {
+  position: relative;
+  border-radius: 50% 50% 42% 42% / 78% 78% 22% 22%;
+  background: radial-gradient(circle at 35% 25%, #2d8a56 0%, #175734 55%, #0b2e1b 100%);
+  border-bottom: 4px solid rgba(226, 241, 255, 0.55); /* Soft snow frosting on branch tips */
+  box-shadow: 0 12px 18px rgba(0, 0, 0, 0.45), inset 0 -8px 14px rgba(5, 22, 13, 0.7);
+}
+
+.b-top {
+  width: 92px;
+  height: 82px;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  border-radius: 0 0 40% 40%;
+  z-index: 6;
+}
+
+.b-upper {
+  width: 152px;
+  height: 92px;
+  margin-top: -42px;
+  z-index: 5;
+}
+
+.b-mid {
+  width: 212px;
+  height: 105px;
+  margin-top: -48px;
+  z-index: 4;
+}
+
+.b-lower {
+  width: 268px;
+  height: 115px;
+  margin-top: -54px;
+  z-index: 3;
+}
+
+.b-base {
+  width: 318px;
+  height: 125px;
+  margin-top: -58px;
+  z-index: 2;
+}
+
+.cyl-trunk {
+  width: 48px;
+  height: 52px;
+  margin-top: -8px;
+  background: linear-gradient(90deg, #2b1408 0%, #613217 40%, #3d1d0c 85%, #241006 100%);
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.65);
+  z-index: 1;
+}
+
+/* Position the 3D Star at the peak */
+.big-css-tree .tree-star {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.9rem;
+  z-index: 15;
+}
+
+/* Push bulbs & sealed ornaments outward in 3D space so they orbit the round foliage */
+.b1 { transform: translateZ(34px); }
+.b2 { transform: translateZ(-48px); }
+.b3 { transform: translateZ(62px); }
+.b4 { transform: translateZ(-72px); }
+.b5 { transform: translateZ(85px); }
+.b6 { transform: translateZ(-95px); }
+.b7 { transform: translateZ(105px); }
+
+.sealed-ornament:nth-child(odd) {
+  transform: translateZ(75px);
+}
+.sealed-ornament:nth-child(even) {
+  transform: translateZ(-75px);
+}
+/* ==================== 4-PLANE FULL 3D TREE & 16 LIGHTS ==================== */
+.plane-c {
+  transform: rotateY(45deg);
+}
+
+.plane-d {
+  transform: rotateY(-45deg);
+}
+
+/* Front & Back Bulbs */
+.b1  { top: 95px;  left: 155px; background: #ff4d4d; box-shadow: 0 0 12px #ff4d4d; transform: translateZ(42px); }
+.b2  { top: 145px; left: 120px; background: #ffd700; box-shadow: 0 0 12px #ffd700; transform: translateZ(64px); animation-delay: 0.2s; }
+.b3  { top: 195px; left: 195px; background: #60a5fa; box-shadow: 0 0 12px #60a5fa; transform: translateZ(84px); animation-delay: 0.5s; }
+.b4  { top: 255px; left: 105px; background: #f472b6; box-shadow: 0 0 12px #f472b6; transform: translateZ(105px); animation-delay: 0.8s; }
+.b5  { top: 315px; left: 175px; background: #ffd700; box-shadow: 0 0 12px #ffd700; transform: translateZ(124px); animation-delay: 0.3s; }
+.b6  { top: 120px; left: 175px; background: #34d399; box-shadow: 0 0 12px #34d399; transform: translateZ(-52px); animation-delay: 0.6s; }
+.b7  { top: 185px; left: 130px; background: #ff4d4d; box-shadow: 0 0 12px #ff4d4d; transform: translateZ(-78px); animation-delay: 0.9s; }
+.b8  { top: 275px; left: 205px; background: #60a5fa; box-shadow: 0 0 12px #60a5fa; transform: translateZ(-110px); animation-delay: 0.4s; }
+
+/* Left, Right & Diagonal Side Bulbs (360° Coverage) */
+.b9  { top: 130px; left: 162px; background: #ffd700; box-shadow: 0 0 12px #ffd700; transform: rotateY(90deg) translateZ(56px); animation-delay: 0.7s; }
+.b10 { top: 210px; left: 162px; background: #ff4d4d; box-shadow: 0 0 12px #ff4d4d; transform: rotateY(90deg) translateZ(88px); animation-delay: 0.1s; }
+.b11 { top: 295px; left: 162px; background: #f472b6; box-shadow: 0 0 12px #f472b6; transform: rotateY(90deg) translateZ(118px); animation-delay: 1.0s; }
+.b12 { top: 160px; left: 162px; background: #34d399; box-shadow: 0 0 12px #34d399; transform: rotateY(-90deg) translateZ(70px); animation-delay: 0.4s; }
+.b13 { top: 250px; left: 162px; background: #ffd700; box-shadow: 0 0 12px #ffd700; transform: rotateY(-90deg) translateZ(102px); animation-delay: 0.8s; }
+.b14 { top: 325px; left: 162px; background: #60a5fa; box-shadow: 0 0 12px #60a5fa; transform: rotateY(-90deg) translateZ(128px); animation-delay: 0.2s; }
+.b15 { top: 225px; left: 162px; background: #ffd700; box-shadow: 0 0 12px #ffd700; transform: rotateY(45deg) translateZ(94px); animation-delay: 0.6s; }
+.b16 { top: 285px; left: 162px; background: #ff4d4d; box-shadow: 0 0 12px #ff4d4d; transform: rotateY(-45deg) translateZ(115px); animation-delay: 1.1s; }
+.b17 { top: 190px; left: 162px; background: #60a5fa; box-shadow: 0 0 12px #60a5fa; transform: rotateY(45deg) translateZ(78px); animation-delay: 0.9s; }
+.b18 { top: 255px; left: 162px; background: #ffd700; box-shadow: 0 0 12px #ffd700; transform: rotateY(45deg) translateZ(94px); animation-delay: 0.6s; }
+.b19 { top: 325px; left: 162px; background: #ff4d4d; box-shadow: 0 0 12px #ff4d4d; transform: rotateY(-45deg) translateZ(128px); animation-delay: 0.2s; }
+.b20 { top: 190px; left: 162px; background: #60a5fa; box-shadow: 0 0 12px #60a5fa; transform: rotateY(45deg) translateZ(78px); animation-delay: 0.9s; }
+.b21 { top: 190px; left: 162px; background: #60a5fa; box-shadow: 0 0 12px #60a5fa; transform: rotateY(45deg) translateZ(78px); animation-delay: 0.9s; }
+.b22 { top: 190px; left: 162px; background: #60a5fa; box-shadow: 0 0 12px #60a5fa; transform: rotateY(45deg) translateZ(78px); animation-delay: 0.9s; }
+
+/* ==================== PURE HTML/CSS 8-PLANE FULL TREE & 24 BULBS ==================== */
+.p1 { transform: rotateY(0deg); }
+.p2 { transform: rotateY(22.5deg); }
+.p3 { transform: rotateY(45deg); }
+.p4 { transform: rotateY(67.5deg); }
+.p5 { transform: rotateY(90deg); }
+.p6 { transform: rotateY(112.5deg); }
+.p7 { transform: rotateY(135deg); }
+.p8 { transform: rotateY(157.5deg); }
+
+/* 24 Bulbs Spiraled All Around the 3D Cone */
+.b1  { top: 82px;  left: 163px; background: #ff4d4d; box-shadow: 0 0 12px #ff4d4d; transform: rotateY(0deg)   translateZ(34px); }
+.b2  { top: 96px;  left: 163px; background: #ffd700; box-shadow: 0 0 12px #ffd700; transform: rotateY(90deg)  translateZ(40px); animation-delay: 0.2s; }
+.b3  { top: 110px; left: 163px; background: #60a5fa; box-shadow: 0 0 12px #60a5fa; transform: rotateY(180deg) translateZ(46px); animation-delay: 0.4s; }
+.b4  { top: 124px; left: 163px; background: #34d399; box-shadow: 0 0 12px #34d399; transform: rotateY(270deg) translateZ(52px); animation-delay: 0.6s; }
+
+.b5  { top: 138px; left: 163px; background: #f472b6; box-shadow: 0 0 12px #f472b6; transform: rotateY(45deg)  translateZ(58px); animation-delay: 0.3s; }
+.b6  { top: 152px; left: 163px; background: #ffd700; box-shadow: 0 0 12px #ffd700; transform: rotateY(135deg) translateZ(64px); animation-delay: 0.7s; }
+.b7  { top: 166px; left: 163px; background: #ff4d4d; box-shadow: 0 0 12px #ff4d4d; transform: rotateY(225deg) translateZ(70px); animation-delay: 0.1s; }
+.b8  { top: 180px; left: 163px; background: #60a5fa; box-shadow: 0 0 12px #60a5fa; transform: rotateY(315deg) translateZ(76px); animation-delay: 0.5s; }
+
+.b9  { top: 194px; left: 163px; background: #34d399; box-shadow: 0 0 12px #34d399; transform: rotateY(20deg)  translateZ(82px); animation-delay: 0.8s; }
+.b10 { top: 208px; left: 163px; background: #ffd700; box-shadow: 0 0 12px #ffd700; transform: rotateY(110deg) translateZ(88px); animation-delay: 0.4s; }
+.b11 { top: 222px; left: 163px; background: #f472b6; box-shadow: 0 0 12px #f472b6; transform: rotateY(200deg) translateZ(94px); animation-delay: 0.9s; }
+.b12 { top: 236px; left: 163px; background: #ff4d4d; box-shadow: 0 0 12px #ff4d4d; transform: rotateY(290deg) translateZ(100px); animation-delay: 0.2s; }
+
+.b13 { top: 250px; left: 163px; background: #60a5fa; box-shadow: 0 0 12px #60a5fa; transform: rotateY(65deg)  translateZ(106px); animation-delay: 0.6s; }
+.b14 { top: 264px; left: 163px; background: #ffd700; box-shadow: 0 0 12px #ffd700; transform: rotateY(155deg) translateZ(112px); animation-delay: 0.3s; }
+.b15 { top: 278px; left: 163px; background: #34d399; box-shadow: 0 0 12px #34d399; transform: rotateY(245deg) translateZ(118px); animation-delay: 0.7s; }
+.b16 { top: 292px; left: 163px; background: #f472b6; box-shadow: 0 0 12px #f472b6; transform: rotateY(335deg) translateZ(124px); animation-delay: 0.5s; }
+
+.b17 { top: 306px; left: 163px; background: #ff4d4d; box-shadow: 0 0 12px #ff4d4d; transform: rotateY(10deg)  translateZ(130px); animation-delay: 0.8s; }
+.b18 { top: 318px; left: 163px; background: #ffd700; box-shadow: 0 0 12px #ffd700; transform: rotateY(100deg) translateZ(135px); animation-delay: 0.1s; }
+.b19 { top: 330px; left: 163px; background: #60a5fa; box-shadow: 0 0 12px #60a5fa; transform: rotateY(190deg) translateZ(140px); animation-delay: 0.4s; }
+.b20 { top: 342px; left: 163px; background: #34d399; box-shadow: 0 0 12px #34d399; transform: rotateY(280deg) translateZ(145px); animation-delay: 0.9s; }
+
+.b21 { top: 352px; left: 163px; background: #f472b6; box-shadow: 0 0 12px #f472b6; transform: rotateY(55deg)  translateZ(150px); animation-delay: 0.2s; }
+.b22 { top: 360px; left: 163px; background: #ffd700; box-shadow: 0 0 12px #ffd700; transform: rotateY(145deg) translateZ(154px); animation-delay: 0.6s; }
+
+
+/* ==================== 36-PLANE ORGANIC FEATHERED PINE TREE ==================== */
+.bough {
+  border: none;
+  box-shadow: none;
+  /* Feathered pine-needle branch silhouette instead of boxy rounded blocks */
+  clip-path: polygon(
+    50% 0%,
+    68% 32%, 62% 30%,
+    84% 64%, 76% 61%,
+    100% 96%, 86% 91%, 74% 100%, 62% 92%, 50% 100%, 38% 92%, 26% 100%, 14% 91%, 0% 96%,
+    24% 61%, 16% 64%,
+    38% 30%, 32% 32%
+  );
+  background:
+    repeating-linear-gradient(125deg, rgba(12, 46, 27, 0.45) 0px, rgba(12, 46, 27, 0.45) 3px, transparent 3px, transparent 8px),
+    radial-gradient(circle at 50% 25%, #2f8f59 0%, #185c37 58%, #0a2b19 100%);
+}
+
+/* Alternate plane shading slightly so branches have natural depth */
+.tree-plane:nth-child(even) .bough {
+  filter: brightness(0.88);
+}
+
+.p1  { transform: rotateY(0deg); }
+.p2  { transform: rotateY(5deg); }
+.p3  { transform: rotateY(10deg); }
+.p4  { transform: rotateY(15deg); }
+.p5  { transform: rotateY(20deg); }
+.p6  { transform: rotateY(25deg); }
+.p7  { transform: rotateY(30deg); }
+.p8  { transform: rotateY(35deg); }
+.p9  { transform: rotateY(40deg); }
+.p10 { transform: rotateY(45deg); }
+.p11 { transform: rotateY(50deg); }
+.p12 { transform: rotateY(55deg); }
+.p13 { transform: rotateY(60deg); }
+.p14 { transform: rotateY(65deg); }
+.p15 { transform: rotateY(70deg); }
+.p16 { transform: rotateY(75deg); }
+.p17 { transform: rotateY(80deg); }
+.p18 { transform: rotateY(85deg); }
+.p19 { transform: rotateY(90deg); }
+.p20 { transform: rotateY(95deg); }
+.p21 { transform: rotateY(100deg); }
+.p22 { transform: rotateY(105deg); }
+.p23 { transform: rotateY(110deg); }
+.p24 { transform: rotateY(115deg); }
+.p25 { transform: rotateY(120deg); }
+.p26 { transform: rotateY(125deg); }
+.p27 { transform: rotateY(130deg); }
+.p28 { transform: rotateY(135deg); }
+.p29 { transform: rotateY(140deg); }
+.p30 { transform: rotateY(145deg); }
+.p31 { transform: rotateY(150deg); }
+.p32 { transform: rotateY(155deg); }
+.p33 { transform: rotateY(160deg); }
+.p34 { transform: rotateY(165deg); }
+.p35 { transform: rotateY(170deg); }
+.p36 { transform: rotateY(175deg); }
+
+/* ==================== SIDE-BY-SIDE TREE & MESSAGE BOX ==================== */
+.tree-layout {
+  display: grid !important;
+  grid-template-columns: 360px 1fr !important;
+  gap: 36px;
+  align-items: center;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.tree-column {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tree-form-card {
+  width: 100%;
+  margin: 0;
+}
+
+/* Only stack vertically on actual narrow phone screens */
+@media (max-width: 680px) {
+  .tree-layout {
+    grid-template-columns: 1fr !important;
+  }
+}
+/* ==================== CENTERED TREE LAYOUT (PAGE 3) ==================== */
+#view-tree .tree-layout {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 28px !important;
+  width: 100% !important;
+  max-width: 560px !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+}
+
+#view-tree .tree-column {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#view-tree .tree-form-card {
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+
+
+/* ==================== MIDNIGHT BLUE ACCENTS (PAGE 2) ==================== */
+/* "Hoohoohoo!" heading & guest name on the envelope screen */
+#santa-announcement h2,
+#guest-display-name.gold-text {
+  color: #f5d42dfa !important; /* Midnight Blue */
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.75); /* Soft light glow so it stays crisp over the night video */
+}
+
+/* "Dearest [Name]," & "Biyas" inside the letter paper */
+.letter-paper #letter-greeting,
+.letter-paper .script-heading,
+.letter-paper .script-sign {
+  color: #f9da4e !important; /* Midnight Blue */
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.55);
+}
+
+
+/* ==================== LOCK STAR TO EXACT TREE PEAK ==================== */
+.big-css-tree .tree-star {
+  position: absolute !important;
+  top: 52px !important; /* Adjust up/down by a few pixels if needed */
+  left: 50% !important;
+  transform: translate(-50%, -50%) translateZ(0px) !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  z-index: 20 !important;
+}
+
+/* ==================== MOBILE PHONE ALIGNMENT & SCALING ==================== */
+@media (max-width: 480px) {
+  .stage {
+    padding: 64px 14px 30px;
+  }
+
+  .card,
+  .letter-paper {
+    padding: 28px 20px;
+  }
+
+  #view-tree .tree-column {
+    transform: scale(0.84);
+    transform-origin: top center;
+    margin-bottom: -55px;
+  }
+
+  .abeto-counter-badge {
+    font-size: 0.85rem;
+    padding: 7px 14px;
+  }
+}
