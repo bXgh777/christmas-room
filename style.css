@@ -1561,3 +1561,23 @@ input[type="text"]:focus, textarea:focus {
     padding: 7px 14px;
   }
 }
+
+/* ==================== MOBILE GPU FIX FOR PAGE 3 GLITCHING ==================== */
+@media (max-width: 768px) {
+  /* 1. Fix background-attachment: fixed jitter on mobile browsers */
+  body.bg-page-3 {
+    background-attachment: scroll !important;
+  }
+
+  /* 2. Reduce 36 planes -> 12 planes (every 3rd plane) on mobile so phone GPUs don't flicker */
+  .tree-plane:not(:nth-of-type(3n+1)) {
+    display: none !important;
+  }
+
+  /* 3. Force smooth hardware acceleration on the spinning tree */
+  .big-css-tree {
+    will-change: transform;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+}
